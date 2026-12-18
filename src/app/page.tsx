@@ -1,5 +1,4 @@
-import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
-import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import {
   Accordion,
@@ -9,8 +8,9 @@ import {
 } from "@/components/ui/accordion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { areas, exams, proposal, student } from "./catalog";
-import { AudienceLinks, NewsStrip } from "./editorial";
-import { Finder, Header, Rows } from "./navigation";
+import { AudienceLinks, NewsStrip, Picture } from "./editorial";
+import { Header, Rows } from "./navigation";
+import { Panorama } from "./panorama";
 
 const help = [
   {
@@ -37,37 +37,11 @@ export default function Home() {
     <>
       <Header home />
       <main id="conteudo" tabIndex={-1}>
-        <section className="hero">
-          <Image
-            alt=""
-            className="landscape"
-            fill
-            preload
-            sizes="(max-width: 1100px) 1440px, 100vw"
-            src="/agreste.png"
-          />
-          <div className="message">
-            <h1>SESI Pernambuco</h1>
-            <p>
-              Educação, saúde e segurança no trabalho para você, sua família e
-              sua empresa.
-            </p>
-            <div className="controls">
-              <Finder />
-              <Link className="pill secondary" href="/unidades">
-                <MapPin size={17} />
-                Ver unidades
-              </Link>
-            </div>
-          </div>
-          <a className="discover" href="#publicos">
-            Conheça os serviços <ArrowDown size={16} />
-          </a>
-        </section>
+        <Panorama />
         <AudienceLinks />
         <section className="wrap section" id="servicos">
           <h2>Serviços do SESI</h2>
-          <Tabs defaultValue="educacao">
+          <Tabs defaultValue={areas[0].slug}>
             <TabsList aria-label="Áreas de atendimento">
               {areas.slice(0, 3).map((a) => (
                 <TabsTrigger key={a.slug} value={a.slug}>
@@ -77,8 +51,11 @@ export default function Home() {
             </TabsList>
             {areas.slice(0, 3).map((a) => (
               <TabsContent key={a.slug} value={a.slug}>
-                <div className="columns">
+                <div className="columns showcase">
                   <div>
+                    <Picture
+                      theme={["escola", "saude", "industria"][areas.indexOf(a)]}
+                    />
                     <h3>{a.name}</h3>
                     <p>{a.intro}</p>
                     <Link className="textLink" href={`/${a.slug}`}>

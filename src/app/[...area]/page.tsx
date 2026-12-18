@@ -344,7 +344,10 @@ export default async function Page({ params }: PageProps<"/[...area]">) {
   const page = await resolvePath(params);
   return (
     <>
-      <Header current={page.href} />
+      <Header
+        current={page.href}
+        home={page.href === person || page.href === company}
+      />
       <main id="conteudo" tabIndex={-1}>
         <Content path={page.href} />
       </main>

@@ -8,7 +8,7 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
-import type { ChangeEvent, FormEvent } from "react";
+import type { ChangeEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Entry } from "./catalog";
 import {
@@ -70,7 +70,13 @@ export function Header({
   const [panel, setPanel] = useState("");
   const bar = useRef<HTMLElement>(null);
   useEffect(() => {
-    const update = () => setSolid(window.scrollY > 40);
+    const update = () => {
+      const scene =
+        bar.current?.nextElementSibling?.querySelector(".stage,.cover");
+      setSolid(
+        scene ? scene.getBoundingClientRect().top < -72 : window.scrollY > 40
+      );
+    };
     const outside = (event: Event) => {
       if (!bar.current?.contains(event.target as Node)) {
         setPanel("");
@@ -86,11 +92,13 @@ export function Header({
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
     document.addEventListener("pointerdown", outside);
     document.addEventListener("focusin", outside);
     document.addEventListener("keydown", onEscape);
     return () => {
       window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("focusin", outside);
       document.removeEventListener("keydown", onEscape);
@@ -198,6 +206,7 @@ export function Header({
         </div>
       </nav>
       <div className="actions">
+        <Finder />
         <a className="pill secondary" href={student}>
           Portal do Aluno
         </a>
@@ -231,7 +240,7 @@ export function Header({
     </header>
   );
 }
-export function Finder() {
+function Finder() {
   const modal = useRef<HTMLDialogElement>(null);
   const [term, setTerm] = useState("");
   const results = matches(term);
@@ -241,26 +250,21 @@ export function Finder() {
   const closeSearch = useCallback(() => {
     modal.current?.close();
   }, []);
-  const showSearch = useCallback((e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const showSearch = useCallback(() => {
     modal.current?.showModal();
     modal.current?.querySelector("input")?.focus();
   }, []);
   return (
     <>
-      <form className="finder" onSubmit={showSearch}>
-        <Search size={19} />
-        <input
-          aria-label="Serviço ou cidade"
-          onChange={filterResults}
-          placeholder="Serviço ou cidade"
-          type="search"
-          value={term}
-        />
-        <button className="primary pill" type="submit">
-          Buscar
-        </button>
-      </form>
+      <button
+        aria-haspopup="dialog"
+        aria-label="Buscar serviços"
+        className="openSearch"
+        onClick={showSearch}
+        type="button"
+      >
+        <Search size={18} strokeWidth={1.8} />
+      </button>
       <dialog aria-label="Busca de serviços" ref={modal}>
         <div className="searchbar">
           <Search />

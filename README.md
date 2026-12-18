@@ -11,6 +11,18 @@ Prova de conceito do portal público do SESI-PE. A busca local reúne serviços 
 
 As imagens de abertura, educação, saúde e indústria foram geradas por IA para o protótipo. São ilustrativas. A marca SESI pertence à instituição.
 
+## Direção de movimento
+
+A abertura percorre Educação, Saúde e Indústria conforme a rolagem. Os botões permitem escolher uma área diretamente e “Ver serviços” pula a sequência. Com movimento reduzido, a abertura ocupa uma tela e só muda por seleção direta.
+
+O projeto usa cinco [skills do Emil Kowalski](https://github.com/emilkowalski/skills). A direção visual segue `emil-design-eng`. Para planejar e implementar as transições, use `choreograph` e `animate`. Para revisar o resultado, use `review-animations` e `animation-performance`. O arquivo `skills-lock.json` registra as versões instaladas.
+
+Para instalar o mesmo conjunto no Codex, execute na raiz do projeto
+
+```sh
+npx skills add emilkowalski/skills --skill emil-design-eng --skill choreograph --skill animate --skill animation-performance --skill review-animations --agent codex
+```
+
 ## Cobertura e limites
 
 O levantamento de 18/12/2026 partiu de [Para você](https://pe.sesi.org.br/para-voce/) e [Para empresas](https://pe.sesi.org.br/para-empresas/). O [inventário](docs/rotas.md) distingue os endereços observados das rotas novas. Os dados ficam no repositório e não se atualizam automaticamente.

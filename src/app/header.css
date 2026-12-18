@@ -10,7 +10,6 @@ header {
     color 0.25s;
 }
 .glass,
-.hero,
 footer {
   color: white;
 }
@@ -59,7 +58,7 @@ header .pill {
   background: #ffffff26;
 }
 .actions,
-.controls {
+.coverActions {
   gap: 9px;
 }
 .access {

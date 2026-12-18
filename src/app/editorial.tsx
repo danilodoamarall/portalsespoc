@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Entry } from "./catalog";
@@ -104,6 +104,41 @@ export function Intro({
   label: string;
   href: string;
 }) {
+  if (path === person || path === company) {
+    return (
+      <div className="cover">
+        <Image
+          alt=""
+          fill
+          preload
+          sizes="(max-width:1100px) 1440px, 100vw"
+          src={path === person ? "/cena-0.png" : "/cena-2.png"}
+        />
+        <div className="headline">
+          <div className="sequence">
+            <h1>{heading}</h1>
+            <p>{description}</p>
+          </div>
+          <div className="coverActions">
+            <Action href={href} label={label} />
+            <Link
+              className="pill ghost"
+              href={path === person ? "/unidades" : "#ofertas"}
+            >
+              {path === person ? "Encontrar unidade" : "Ver serviços"}
+            </Link>
+          </div>
+        </div>
+        <a
+          aria-label="Ver áreas de atendimento"
+          className="down"
+          href="#ofertas"
+        >
+          <ArrowDown size={18} />
+        </a>
+      </div>
+    );
+  }
   return (
     <div className={`intro ${art(path)}`}>
       <div className="wrap introGrid">
@@ -152,6 +187,7 @@ export function Audience({ path }: { path: string }) {
               key={block.href}
               text={block.kind}
               title={block.name}
+              visual={work && i === 0 ? "saude" : art(block.href)}
             />
           );
         })}
@@ -173,16 +209,18 @@ export function Section({
   text,
   items,
   extra,
+  visual,
 }: {
   title: string;
   text: string;
   items: Entry[];
+  visual?: string;
   extra?: string;
 }) {
   return (
     <section className="columns offer">
       <div>
-        <h2>{title}</h2>
+        {visual !== undefined && <Picture theme={visual} />} <h2>{title}</h2>
         <p>{text}</p>
         {extra !== undefined && (
           <Link className="textLink" href={extra}>
