@@ -1,0 +1,122 @@
+.wrap {
+  width: min(1150px, 100% - 96px);
+  margin: auto;
+}
+.section {
+  padding-block: clamp(72px, 9vw, 144px);
+}
+h2 {
+  font-size: clamp(34px, 3.5vw, 52px);
+}
+#servicos h2 {
+  text-align: center;
+}
+[data-slot="tabs-list"] {
+  gap: 4px;
+  justify-content: center;
+  width: fit-content;
+  padding: 5px;
+  margin: 30px auto 64px;
+  background: var(--soft);
+  border-radius: 40px;
+}
+[data-slot="tabs-trigger"] {
+  padding: 10px 21px;
+  color: var(--dim);
+  border-radius: 40px;
+}
+[data-slot="tabs-trigger"][data-state="active"] {
+  color: white;
+  background: var(--ink);
+}
+[data-slot="tabs-content"],
+dialog[open],
+.drawer {
+  animation: enter 0.3s ease-out;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 0.86fr 1.14fr;
+  gap: 9%;
+  align-items: start;
+}
+.columns h3 {
+  font-size: 34px;
+}
+.columns p {
+  margin: 18px 0 26px;
+  font-size: 19px;
+  color: var(--dim);
+}
+.textLink {
+  gap: 8px;
+  width: fit-content;
+  font-weight: 550;
+  color: var(--action);
+}
+.textLink:hover,
+:where(footer) a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rows a,
+[data-slot="accordion-trigger"] {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 20px 0;
+  font-size: 19px;
+  font-weight: 520;
+  text-align: left;
+  letter-spacing: -0.023em;
+}
+.rows a + a,
+[data-slot="accordion-item"] + [data-slot="accordion-item"] {
+  border-top: 1px solid var(--line);
+}
+.rows small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 420;
+  color: var(--dim);
+  letter-spacing: 0;
+}
+.rows a:hover,
+[data-slot="accordion-trigger"]:hover {
+  color: var(--action);
+}
+.rows svg,
+[data-slot="accordion-trigger"] svg {
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+:where(.rows) a:hover svg {
+  transform: translate(2px, -2px);
+}
+.light {
+  background: var(--soft);
+}
+[data-slot="accordion-trigger"][data-state="open"] svg {
+  transform: rotate(180deg);
+}
+[data-slot="accordion-content"] {
+  padding-bottom: 24px;
+}
+[data-slot="accordion-content"] p {
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+.detail {
+  min-height: 80svh;
+  padding-block: 128px;
+}
+.detail .columns {
+  margin-top: 48px;
+}
+.detail .columns > div:first-child {
+  position: sticky;
+  top: 114px;
+}

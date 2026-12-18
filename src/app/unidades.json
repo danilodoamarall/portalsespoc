@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Posto de saúde de Paulista",
+    "href": "https://www.google.com.br/maps/place/SESI+Paulista/@-7.9402036,-34.894101,17z/data=!3m1!4b1!4m5!3m4!1s0x7ab166c388aad15:0xce56ea209eccf93!8m2!3d-7.9401704!4d-34.8919321",
+    "kind": "Saúde"
+  },
+  {
+    "name": "Saúde em Santo Amaro",
+    "href": "https://www.google.com/maps/place/SESI+Sa%C3%BAde/@-8.0477875,-34.8805349,17z/data=!3m1!4b1!4m5!3m4!1s0x7ab19df0f51198b:0xb0a1caa52373f93f!8m2!3d-8.0477875!4d-34.8783462",
+    "kind": "Saúde"
+  },
+  {
+    "name": "Araripina",
+    "href": "https://www.google.com/maps/place/SESI+Araripina/@-7.602007,-40.4993484,17z/data=!3m1!4b1!4m5!3m4!1s0x79fa810d40c6c41:0x6e2da5bda95f23be!8m2!3d-7.6019714!4d-40.4972684",
+    "kind": "Escola"
+  },
+  {
+    "name": "Belo Jardim",
+    "href": "https://www.google.com/maps/place/Sesi+Belo+Jardim/@-8.3333573,-36.4194105,17z/data=!3m1!4b1!4m5!3m4!1s0x7a9c6382be23dfb:0xf48eb9e7dd399f99!8m2!3d-8.3333627!4d-36.4172165",
+    "kind": "Escola"
+  },
+  {
+    "name": "Cabo de Santo Agostinho",
+    "href": "https://www.google.com/maps/place/SESI+Cabo/@-8.2929346,-35.0517196,17z/data=!3m1!4b1!4m5!3m4!1s0x7aae55f28d53797:0x49485df077560cab!8m2!3d-8.2929346!4d-35.0495309",
+    "kind": "Escola"
+  },
+  {
+    "name": "Camaragibe",
+    "href": "https://www.google.com/maps/place/SESI/@-8.0131859,-34.9794597,17z/data=!3m1!4b1!4m5!3m4!1s0x7ab1a41651ed849:0x8454d2c5f742adec!8m2!3d-8.0131859!4d-34.977271",
+    "kind": "Escola"
+  },
+  {
+    "name": "Caruaru",
+    "href": "https://www.google.com/maps/place/SESI+Caruaru+-+Unidade+Jos%C3%A9+Ranulfo+Queiroz/@-8.2703052,-36.01146,15z/data=!3m1!4b1!4m5!3m4!1s0x7a98bf1a0e82313:0x40bde87a5fbb51aa!8m2!3d-8.2703416!4d-35.994674",
+    "kind": "Escola"
+  },
+  {
+    "name": "Escada",
+    "href": "https://www.google.com/maps/place/SESI/@-8.364161,-35.2339535,17z/data=!3m1!4b1!4m5!3m4!1s0x7aa5f6df83e4189:0xeffe9e376aea2d89!8m2!3d-8.364161!4d-35.2317595",
+    "kind": "Escola"
+  },
+  {
+    "name": "Goiana",
+    "href": "https://goo.gl/maps/Q4sZyZGaLZugodg5A",
+    "kind": "Escola"
+  },
+  {
+    "name": "Ibura",
+    "href": "https://www.google.com.br/maps/place/SESI+Ibura+-+Unidade+Roberto+Egydio+de+Azevedo/@-8.1101644,-34.9394823,17z/data=!3m1!4b1!4m5!3m4!1s0x7ab1e630c7d1645:0xf20d691934947ad1!8m2!3d-8.1101644!4d-34.9372936",
+    "kind": "Escola"
+  },
+  {
+    "name": "Moreno",
+    "href": "https://www.google.com/maps/place/Av.+Cleto+Camp%C3%AAlo,+2713+-+Bela+Vista,+Moreno+-+PE,+53690-000/@-8.1174871,-35.092619,17z/data=!4m6!3m5!1s0x7ab02650d2a8ba7:0xe3aa34e4049c0b55!8m2!3d-8.1174871!4d-35.092619!16s%2Fg%2F11h0t3dfc4",
+    "kind": "Escola"
+  },
+  {
+    "name": "Paulista",
+    "href": "https://www.google.com.br/maps/place/SESI+Paulista/@-7.9402036,-34.894101,17z/data=!3m1!4b1!4m5!3m4!1s0x7ab166c388aad15:0xce56ea209eccf93!8m2!3d-7.9401704!4d-34.8919321",
+    "kind": "Escola"
+  },
+  {
+    "name": "Petrolina",
+    "href": "https://www.google.com.br/maps/place/SESI+Petrolina/@-9.3859627,-40.503773,17z/data=!3m1!4b1!4m6!3m5!1s0x773706db23a7089:0x7019cadd7a2cc346!8m2!3d-9.3859627!4d-40.5015843!16s%2Fg%2F1tc_497h",
+    "kind": "Escola"
+  },
+  {
+    "name": "Vasco da Gama",
+    "href": "https://www.google.com.br/maps/place/Centro+de+Atividade+Presidente+Dutra+-+SESI/@-8.0192965,-34.9237731,17z/data=!3m1!4b1!4m5!3m4!1s0x7ab19c6578159b7:0xf2aa142b85cde189!8m2!3d-8.0193001!4d-34.92147",
+    "kind": "Escola"
+  }
+]

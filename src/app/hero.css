@@ -1,0 +1,119 @@
+.hero {
+  position: relative;
+  min-height: max(700px, 100svh);
+  text-align: center;
+  background: #273752;
+  isolation: isolate;
+}
+.landscape,
+.hero:after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  object-fit: cover;
+}
+.hero:after {
+  content: "";
+  background: linear-gradient(
+    180deg,
+    #0d132780,
+    #18233b50 32%,
+    transparent 64%,
+    #10152712 76%,
+    #0c112874
+  );
+}
+.message {
+  padding: clamp(130px, 16.2svh, 210px) 24px 0;
+  animation: enter 0.65s ease-out;
+}
+h1,
+h2,
+h3 {
+  font-weight: 550;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+h1 {
+  font-size: clamp(42px, 3.7vw, 62px);
+}
+.message p {
+  max-width: 530px;
+  margin: 14px auto 36px;
+  font-size: clamp(18px, 1.52vw, 23px);
+  line-height: 1.4;
+  letter-spacing: -0.018em;
+  text-shadow: 0 1px 8px #16274340;
+}
+.controls {
+  justify-content: center;
+}
+.finder {
+  gap: 10px;
+  width: min(404px, 100%);
+  padding: 4px 4px 4px 17px;
+  background: #17223b75;
+  border-radius: 44px;
+}
+.finder input,
+.searchbar input {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+}
+.finder input::placeholder {
+  color: white;
+  opacity: 0.97;
+}
+.finder .pill {
+  padding: 9px 23px;
+}
+.finder:focus-within {
+  box-shadow: 0 0 0 2px white;
+}
+.finder input:focus-visible,
+.searchbar input:focus-visible {
+  outline: none;
+}
+.hero .secondary {
+  background: #17223b75;
+}
+.discover {
+  position: absolute;
+  inset: auto 0 32px;
+  gap: 8px;
+  width: fit-content;
+  padding: 10px 18px;
+  margin: auto;
+  font-size: 14px;
+  background: #121a30a6;
+  border-radius: 40px;
+  @supports (backdrop-filter: blur(1px)) {
+    backdrop-filter: blur(12px);
+  }
+}
+.discover:hover {
+  background: #11192b;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero {
+      overflow: clip;
+    }
+    .landscape {
+      animation: approach linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+      transform-origin: 50% 68%;
+    }
+  }
+}
+@keyframes approach {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.065);
+  }
+}

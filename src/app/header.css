@@ -1,0 +1,88 @@
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 9;
+  justify-content: space-between;
+  height: 72px;
+  padding: 0 32px;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.glass,
+.hero,
+footer {
+  color: white;
+}
+.solid {
+  background: #fffffff5;
+  box-shadow: 0 1px 0 #21244112;
+  @supports (backdrop-filter: blur(1px)) {
+    backdrop-filter: blur(16px);
+  }
+}
+.brand {
+  gap: 9px;
+  align-self: center;
+  font-size: 17px;
+  font-weight: 550;
+  letter-spacing: -0.045em;
+}
+.brand span {
+  width: 70px;
+  height: 32px;
+  background: url(/sesi.png) -38px -9px / 190px auto no-repeat;
+}
+:is(footer, .glass) .brand span {
+  filter: brightness(0) invert(1);
+}
+.desktop {
+  gap: 4px;
+}
+.desktop > a,
+.desktop button,
+header .pill {
+  gap: 5px;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 540;
+  line-height: 1.4;
+  border-radius: 40px;
+}
+.desktop a:hover,
+.desktop button:hover,
+.secondary {
+  background: #8791b21c;
+}
+:where(.glass) .desktop a:hover,
+.glass .desktop button:hover {
+  background: #ffffff26;
+}
+.actions,
+.controls {
+  gap: 9px;
+}
+.access {
+  position: relative;
+}
+.popover,
+.drawer,
+dialog {
+  color: var(--ink);
+  background: white;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 14px 60px #15182d30;
+}
+.popover {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  width: 320px;
+  padding: 10px 24px;
+  transform: translateX(-50%);
+}
+header .popover .rows a {
+  padding: 14px 0;
+  font-size: 16px;
+}

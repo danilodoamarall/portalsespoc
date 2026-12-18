@@ -1,104 +1,168 @@
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  color: #fff;
-  background: #073862;
-}
-.portal {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  width: min(1120px, 88%);
-  min-height: 100svh;
-  margin: auto;
-}
-header,
-footer {
-  padding-block: 2rem;
-}
-header {
-  display: flex;
-  gap: 0.9rem;
-  align-items: center;
-  font-size: 1.25rem;
-}
-header strong {
-  font-size: 2rem;
-  font-style: italic;
-  letter-spacing: -0.06em;
-}
-main {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7vw;
-  align-items: center;
-  padding-block: 4rem;
-}
-h1 {
-  margin: 0;
-  font-size: clamp(2.6rem, 5.7vw, 5.2rem);
-  line-height: 1.03;
-  letter-spacing: -0.055em;
-}
-@supports (text-wrap: balance) {
-  h1 {
-    text-wrap: balance;
+@import "./base.css";
+@import "./header.css";
+@import "./hero.css";
+@import "./directory.css";
+@import "./footer.css";
+@import "./search.css";
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
-em {
-  font-style: normal;
-  color: #8ee3ff;
+@media (max-width: 1080px) {
+  header {
+    padding: 0 24px;
+  }
+  .mobile {
+    display: flex;
+  }
+  .desktop,
+  .actions .primary {
+    display: none;
+  }
+  .drawer {
+    position: absolute;
+    inset: 68px 12px auto;
+    display: grid;
+    max-height: 80svh;
+    padding: 18px 24px;
+    overflow: auto;
+  }
+  .drawer > a {
+    padding-block: 10px;
+    font-weight: 550;
+  }
+  .drawer .rows {
+    margin-block: 8px;
+    border-block: 1px solid var(--line);
+  }
+  .drawer .rows a {
+    padding: 10px 0;
+    font-size: 16px;
+  }
 }
-a {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  justify-content: space-between;
-  padding-block: 1.65rem;
-  line-height: 1.5;
-  color: #d1eafa;
-  text-decoration: none;
-  border-top: 1px solid #537999;
-}
-a:last-child {
-  border-bottom: 1px solid #537999;
-}
-a strong {
-  display: block;
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
-  color: white;
-  letter-spacing: -0.03em;
-}
-a span:last-child {
-  font-size: 2rem;
-  color: #8ee3ff;
-}
-a:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-a:focus-visible {
-  outline: 3px solid #ffd75b;
-  outline-offset: 6px;
-}
-footer {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: #c2dced;
-}
-@media (max-width: 48rem) {
-  main {
+@media (max-width: 760px) {
+  .landscape {
+    object-position: 45% center;
+  }
+  .wrap {
+    width: calc(100% - 48px);
+  }
+  .columns {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
-    align-content: center;
-    padding-block: 2rem;
+    gap: 28px;
   }
-  a {
-    padding-block: 1.15rem;
+  .detail .columns > div:first-child {
+    position: static;
+  }
+  .foot {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 16px;
+  }
+  :where(.foot) .brand {
+    grid-column: 1 / -1;
+  }
+  .message {
+    padding-top: max(122px, 15svh);
+  }
+  .message p {
+    max-width: 400px;
+    margin-bottom: 26px;
+  }
+  .controls {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .hero .secondary {
+    padding: 9px 16px;
+    font-size: 14px;
+  }
+  [data-slot="tabs-list"] {
+    gap: 0;
+    margin: 24px auto 40px;
+  }
+  [data-slot="tabs-trigger"] {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  header {
+    height: 64px;
+    padding: 0 14px 0 20px;
+  }
+  .brand {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .actions {
+    gap: 4px;
+  }
+  header .pill {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .finder {
+    gap: 6px;
+    padding-left: 13px;
+  }
+  .finder input {
+    font-size: 16px;
+  }
+  .finder input::placeholder {
+    font-size: 14px;
+  }
+  .finder .pill {
+    padding: 9px 16px;
+  }
+  .discover {
+    bottom: 22px;
+  }
+}
+@media (max-width: 440px) {
+  .message {
+    padding-inline: 18px;
   }
   h1 {
-    max-width: 15ch;
+    font-size: clamp(30px, 9vw, 39px);
+  }
+  .message p {
+    max-width: 340px;
+    font-size: 17px;
+  }
+  .finder > svg {
+    display: none;
+  }
+  .finder {
+    padding-left: 17px;
+  }
+  [data-slot="tabs-trigger"] {
+    padding: 10px 9px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  header .secondary {
+    display: none;
+  }
+  .finder input::placeholder {
+    font-size: 12px;
+  }
+  .wrap {
+    width: calc(100% - 32px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+    animation: none !important;
   }
 }

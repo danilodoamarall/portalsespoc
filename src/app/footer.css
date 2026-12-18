@@ -1,0 +1,30 @@
+footer {
+  padding: 76px 0 34px;
+  background: #191b2a;
+}
+.foot {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 64px;
+}
+.foot > div {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  font-size: 14px;
+  color: #d1d3e2;
+}
+.foot strong {
+  font-weight: 550;
+  color: white;
+}
+.foot .brand {
+  align-self: start;
+}
+footer small {
+  display: block;
+  padding-top: 24px;
+  color: #b8bdcf;
+  border-top: 1px solid #ffffff26;
+}

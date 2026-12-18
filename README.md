@@ -1,6 +1,15 @@
 # Portal SESI Pernambuco
 
-Prova de conceito do novo portal público do SESI-PE. A página de entrada separa os serviços para pessoas e empresas e dá acesso às unidades. Esses links levam ao site oficial. O projeto ainda não inclui autenticação, backend ou coleta de dados.
+Prova de conceito do portal público do SESI-PE. A busca local reúne serviços de educação, saúde, atendimento a empresas e as 14 unidades. Os detalhes dos serviços, formulários e logins abrem nos canais oficiais. O protótipo não coleta dados pessoais.
+
+## Estrutura
+
+- `src/app/catalog.ts` reúne serviços e destinos oficiais.
+- `src/app/unidades.json` contém as localizações do [diretório do SESI-PE](https://pe.sesi.org.br/unidades/).
+- `src/app/[area]/page.tsx` gera as páginas de educação, saúde, empresas e unidades.
+- `src/components/ui` adapta Tabs e Accordion do [shadcn/studio](https://github.com/shadcnstudio/shadcn-studio/tree/72a20331970218848103184b61e1efa9d0e08dea/src/components/ui). Consulte [a licença MIT](SHADCN-STUDIO-LICENSE.md).
+
+A imagem de abertura é uma ilustração fotográfica gerada por IA, inspirada no Agreste. A marca SESI pertence à instituição.
 
 ## Desenvolvimento local
 
