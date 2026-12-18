@@ -1,15 +1,30 @@
 # Portal SESI Pernambuco
 
-Prova de conceito do portal público do SESI-PE. A busca local reúne serviços de educação, saúde, atendimento a empresas e as 14 unidades. Os detalhes dos serviços, formulários e logins abrem nos canais oficiais. O protótipo não coleta dados pessoais.
+Prova de conceito do portal público do SESI-PE. A busca local reúne serviços de educação, saúde, atendimento a empresas e as 14 unidades. As páginas de serviço e o diretório funcionam localmente. Os formulários preparam o texto no navegador. Somente ao escolher abrir o WhatsApp o visitante compartilha o texto com o serviço. Não há envio automático, cadastro em CRM ou autenticação local.
 
 ## Estrutura
 
 - `src/app/catalog.ts` reúne serviços e destinos oficiais.
 - `src/app/unidades.json` contém as localizações do [diretório do SESI-PE](https://pe.sesi.org.br/unidades/).
-- `src/app/[area]/page.tsx` gera as páginas de educação, saúde, empresas e unidades.
+- `src/app/[...area]/page.tsx` gera as páginas de educação, saúde, empresas e unidades.
 - `src/components/ui` adapta Tabs e Accordion do [shadcn/studio](https://github.com/shadcnstudio/shadcn-studio/tree/72a20331970218848103184b61e1efa9d0e08dea/src/components/ui). Consulte [a licença MIT](SHADCN-STUDIO-LICENSE.md).
 
-A imagem de abertura é uma ilustração fotográfica gerada por IA, inspirada no Agreste. A marca SESI pertence à instituição.
+As imagens de abertura, educação, saúde e indústria foram geradas por IA para o protótipo. São ilustrativas. A marca SESI pertence à instituição.
+
+## Cobertura e limites
+
+O levantamento de 18/12/2026 partiu de [Para você](https://pe.sesi.org.br/para-voce/) e [Para empresas](https://pe.sesi.org.br/para-empresas/). O [inventário](docs/rotas.md) distingue os endereços observados das rotas novas. Os dados ficam no repositório e não se atualizam automaticamente.
+
+- A listagem de notícias tem 21 endereços e 18 manchetes distintas. O índice consolida as repetições. O servidor de origem bloqueou as íntegras. As páginas de prévia preservam data, tema e link de origem.
+- Os nomes de modalidades e combos vieram dos catálogos. As páginas de detalhe bloqueadas têm orientação editorial para consulta. Valores, vagas, composição de pacotes e elegibilidade para gratuidade dependem de validação pelo SESI.
+- A escola, a unidade de saúde ou a equipe comercial confirma disponibilidade e condições. O portal do aluno, o ambiente educacional, os resultados de exames e as inscrições da EJA continuam nos sistemas oficiais.
+- Os botões de contato abrem o atendimento oficial ou preparam uma mensagem para revisão. Antes da publicação, validar os números, a autorização de uso da marca, os textos, os links externos e o tratamento de dados com os responsáveis pelo portal.
+
+## Decisões de interface
+
+A home organiza a descoberta por público e por serviço. As páginas de área seguem a composição editorial da referência Mercury, com texto e imagem lado a lado, uma ação principal e conteúdo em duas colunas. O menu separa o acesso à página do controle que expande os serviços.
+
+O planejamento via UI Skills MCP usou list_skills e get_skill. As referências foram better-layout, better-typography, better-motion, better-accessibility, interaction-design, balise-ui-states e next-performance. A implementação inclui busca sem acentos, recuperação de filtros vazios, foco visível, fechamento por Escape, redução de movimento e revisão de mensagens.
 
 ## Desenvolvimento local
 

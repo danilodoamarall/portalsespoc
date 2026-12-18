@@ -1,21 +1,52 @@
 "use client";
-import { ArrowUpRight, ChevronDown, Menu, Search, X } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  Menu,
+  Search,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import type { ChangeEvent, FormEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Entry } from "./catalog";
-import { access, areas, matches, proposal, student } from "./catalog";
-export function Rows({ items }: { items: Entry[] }) {
+import {
+  access,
+  areas,
+  categories,
+  matches,
+  menu,
+  people,
+  proposal,
+  student,
+} from "./catalog";
+export function Rows({
+  items,
+  onSelect,
+}: {
+  items: Entry[];
+  onSelect?: () => void;
+}) {
   return (
     <div className="rows">
       {items.map((item) => (
-        <a href={item.href} key={item.name}>
+        <Link
+          href={item.href}
+          key={item.href}
+          onClick={onSelect}
+          prefetch={false}
+        >
           <span>
             {item.name}
             <small>{item.kind}</small>
           </span>
-          <ArrowUpRight size={19} />
-        </a>
+          {item.href.startsWith("/") ? (
+            <ArrowRight size={19} />
+          ) : (
+            <ArrowUpRight size={19} />
+          )}
+        </Link>
       ))}
     </div>
   );
@@ -28,7 +59,13 @@ export function Brand() {
     </Link>
   );
 }
-export function Header({ home = false }: { home?: boolean }) {
+export function Header({
+  home = false,
+  current = "",
+}: {
+  home?: boolean;
+  current?: string;
+}) {
   const [solid, setSolid] = useState(false);
   const [panel, setPanel] = useState("");
   const bar = useRef<HTMLElement>(null);
@@ -67,16 +104,84 @@ export function Header({ home = false }: { home?: boolean }) {
     () => setPanel((prev) => (prev === "menu" ? "" : "menu")),
     []
   );
+  const toggleGroup = useCallback(
+    (event: import("react").MouseEvent<HTMLButtonElement>) => {
+      const name = event.currentTarget.value;
+      setPanel((prev) => (prev === name ? "" : name));
+    },
+    []
+  );
   const closeMenu = useCallback(() => setPanel(""), []);
   return (
     <header className={home && !solid && !panel ? "glass" : "solid"} ref={bar}>
+      <a className="skip" href="#conteudo">
+        Ir para o conteúdo
+      </a>
       <Brand />
       <nav aria-label="Navegação principal" className="desktop">
-        {areas.map((area) => (
-          <Link href={`/${area.slug}`} key={area.slug}>
-            {area.name}
-          </Link>
-        ))}
+        {menu.map((area, index) =>
+          index < 2 ? (
+            <div className="navGroup" key={area.slug}>
+              <Link
+                aria-current={
+                  current.startsWith(`/${area.slug}`) ? "location" : undefined
+                }
+                href={`/${area.slug}`}
+              >
+                {area.name}
+              </Link>
+              <button
+                aria-expanded={panel === area.slug}
+                aria-label={`Serviços • ${area.name}`}
+                onClick={toggleGroup}
+                type="button"
+                value={area.slug}
+              >
+                <ChevronDown size={15} />
+              </button>
+              {panel === area.slug && (
+                <div className="flyout">
+                  {(index === 0 ? people : categories).map((group, i) => (
+                    <div key={group.href}>
+                      <Link
+                        className="groupName"
+                        href={group.href}
+                        onClick={closeMenu}
+                      >
+                        {group.name}
+                        <ArrowRight size={16} />
+                      </Link>
+                      {(index === 0
+                        ? areas[i].items.filter((item) =>
+                            item.href.startsWith("/")
+                          )
+                        : areas[2].items.filter((item) =>
+                            item.href.startsWith(`${group.href}/`)
+                          )
+                      ).map((item) => (
+                        <Link
+                          href={item.href}
+                          key={item.href}
+                          onClick={closeMenu}
+                        >
+                          {item.name}
+                        </Link>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <Link
+              aria-current={current === `/${area.slug}` ? "page" : undefined}
+              href={`/${area.slug}`}
+              key={area.slug}
+            >
+              {area.name}
+            </Link>
+          )
+        )}
         <div className="access">
           <button
             aria-expanded={panel === "access"}
@@ -96,9 +201,9 @@ export function Header({ home = false }: { home?: boolean }) {
         <a className="pill secondary" href={student}>
           Portal do Aluno
         </a>
-        <a className="pill primary" href={proposal}>
+        <Link className="pill primary" href={proposal}>
           Solicitar proposta
-        </a>
+        </Link>
         <button
           aria-expanded={panel === "menu"}
           aria-label="Menu"
@@ -111,13 +216,16 @@ export function Header({ home = false }: { home?: boolean }) {
       </div>
       {panel === "menu" && (
         <nav aria-label="Menu do portal" className="drawer">
-          {areas.map((area) => (
+          {menu.map((area) => (
             <Link href={`/${area.slug}`} key={area.slug} onClick={closeMenu}>
               {area.name}
             </Link>
           ))}
+          <Link href="/contato">Contato</Link>
           <Rows items={access} />
-          <a href={proposal}>Solicitar proposta</a>
+          <Link href={proposal} onClick={closeMenu}>
+            Solicitar proposta
+          </Link>
         </nav>
       )}
     </header>
@@ -172,7 +280,7 @@ export function Finder() {
             ? `${results.length} resultado${results.length === 1 ? "" : "s"}`
             : "Nenhum resultado. Tente outro serviço ou cidade."}
         </p>
-        <Rows items={results} />
+        <Rows items={results} onSelect={closeSearch} />
       </dialog>
     </>
   );

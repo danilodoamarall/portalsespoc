@@ -4,6 +4,9 @@
 @import "./directory.css";
 @import "./footer.css";
 @import "./search.css";
+@import "./editorial.css";
+@import "./forms.css";
+@import "./menus.css";
 @keyframes enter {
   from {
     opacity: 0;

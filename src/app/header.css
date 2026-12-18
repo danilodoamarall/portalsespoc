@@ -80,7 +80,7 @@ dialog {
   left: 50%;
   width: 320px;
   padding: 10px 24px;
-  transform: translateX(-50%);
+  margin-left: -160px;
 }
 header .popover .rows a {
   padding: 14px 0;

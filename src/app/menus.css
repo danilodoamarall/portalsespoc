@@ -1,0 +1,117 @@
+.navGroup,
+.navGroup > a,
+.navGroup .groupName {
+  display: flex;
+  align-items: center;
+}
+.navGroup > a {
+  padding: 8px 4px 8px 14px;
+  font-size: 14px;
+  font-weight: 540;
+  border-radius: 22px;
+}
+.navGroup > button {
+  padding: 10px 9px 10px 4px;
+}
+.flyout {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  width: min(650px, 86vw);
+  max-height: calc(100svh - 90px);
+  padding: 26px;
+  margin-left: -325px;
+  overflow: auto;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 18px 60px #161b3526;
+}
+.flyout a {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 12px;
+  font-size: 15px;
+  color: var(--dim);
+  border-radius: 10px;
+}
+.flyout .groupName {
+  margin-bottom: 10px;
+  font-weight: 620;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.flyout a:hover {
+  color: var(--action);
+  background: var(--soft);
+}
+.desktop [aria-current] {
+  color: #3844c7;
+  background: #eff0fe;
+}
+.desktop button svg {
+  transition: transform 180ms ease-out;
+}
+.desktop button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.flyout,
+.popover {
+  animation: reveal 180ms ease-out;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flyout,
+  .popover {
+    animation: none;
+  }
+}
+@media (max-width: 1180px) {
+  .desktop {
+    gap: 0;
+  }
+  .desktop > a {
+    padding-inline: 9px;
+  }
+  .navGroup > a {
+    padding-left: 8px;
+  }
+}
+@media (min-width: 1081px) {
+  .drawer {
+    display: none;
+  }
+}
+
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 18px;
+  z-index: 12;
+  padding: 12px 20px;
+  color: var(--ink);
+  background: white;
+  border-radius: 32px;
+}
+.skip:focus {
+  top: 12px;
+}
+#conteudo:focus {
+  outline: none;
+}
+.desktop .navGroup > a[aria-current] {
+  padding-right: 10px;
+}

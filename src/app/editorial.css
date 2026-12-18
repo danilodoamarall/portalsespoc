@@ -1,0 +1,262 @@
+.escola {
+  --paper: #f0effb;
+}
+.saude {
+  --paper: #e7f4f0;
+}
+.industria {
+  --paper: #f4efe8;
+}
+.agreste {
+  --paper: #e9eff7;
+}
+.intro,
+.service {
+  background: var(--paper);
+}
+.intro {
+  padding: clamp(115px, 11vw, 170px) 0 clamp(64px, 7vw, 110px);
+}
+.introGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 7%;
+  align-items: center;
+}
+.introGrid h1,
+.service h1,
+.reading h1 {
+  font-size: clamp(40px, 4.4vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+.introGrid p,
+.lead {
+  max-width: 55ch;
+  margin: 24px 0 32px;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.5;
+  color: #474c62;
+  letter-spacing: -0.02em;
+}
+.introGrid .pill,
+.service .pill,
+.closing .pill {
+  width: fit-content;
+}
+.scene {
+  position: relative;
+  aspect-ratio: 1.18;
+  overflow: hidden;
+  background: var(--soft);
+  border-radius: 24px;
+  isolation: isolate;
+}
+.scene img {
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.audience,
+.journal {
+  padding-block: clamp(72px, 8vw, 115px);
+}
+.audience {
+  border-bottom: 1px solid var(--line);
+}
+.duo,
+.stories {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 44px;
+}
+.profile .scene {
+  aspect-ratio: 1.65;
+}
+.profile > div + div,
+.spread {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+.profile > div + div {
+  margin: 23px 0 8px;
+}
+.profile h3 {
+  font-size: clamp(25px, 2.25vw, 34px);
+}
+.profile p {
+  font-size: 18px;
+  color: var(--dim);
+}
+.profile svg,
+.stories svg {
+  transition: transform 0.2s ease-out;
+}
+@media (hover: hover) {
+  .profile:hover img {
+    transform: scale(1.035);
+  }
+  .profile:hover svg,
+  .stories a:hover svg {
+    transform: translateX(5px);
+  }
+  .stories a:hover,
+  .profile:hover h3 {
+    color: var(--action);
+  }
+}
+.offer {
+  padding-block: clamp(60px, 7vw, 110px);
+  border-bottom: 1px solid var(--line);
+}
+.offer h2,
+.sub h2 {
+  font-size: clamp(32px, 3vw, 46px);
+}
+.offer p:first-child {
+  margin-top: 0;
+}
+:where(.offer .rows) > a:first-child {
+  padding-top: 0;
+}
+.journal {
+  border-top: 1px solid var(--line);
+}
+.offers + .journal {
+  border-top: 0;
+}
+.stories {
+  grid-template-columns: repeat(3, 1fr);
+}
+.stories a {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: flex-start;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.stories h3 {
+  font-size: clamp(20px, 1.7vw, 26px);
+  line-height: 1.28;
+  letter-spacing: -0.035em;
+}
+.stories small,
+.eyebrow {
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+  letter-spacing: 0.01em;
+}
+.stories svg {
+  margin-top: auto;
+}
+.closing {
+  padding: 90px 24px;
+  text-align: center;
+  background: #eeeffc;
+}
+.closing h2 {
+  max-width: 21ch;
+  margin: auto;
+}
+.closing .pill {
+  margin: 28px auto 0;
+}
+.service {
+  padding: 136px 0 86px;
+}
+.service h1 {
+  max-width: 23ch;
+}
+.back {
+  min-height: 32px;
+  margin-bottom: 42px;
+  font-size: 15px;
+}
+.reading {
+  width: min(820px, 100% - 48px);
+  min-height: 78svh;
+  padding: 124px 0 105px;
+}
+.wide {
+  width: min(1150px, 100% - 48px);
+}
+.reading h1 {
+  font-size: clamp(36px, 4vw, 58px);
+}
+.eyebrow {
+  margin-bottom: 14px;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+}
+.buttons > a:not(.pill),
+.buttons > button {
+  color: var(--action);
+}
+.sub {
+  padding-top: 52px;
+  margin-top: 78px;
+  border-top: 1px solid var(--line);
+}
+.sub h2 {
+  margin-bottom: 22px;
+}
+@supports (text-wrap: balance) {
+  .introGrid h1,
+  .service h1,
+  .reading h1,
+  .offer h2,
+  .stories h3 {
+    text-wrap: balance;
+  }
+}
+@media (max-width: 760px) {
+  .introGrid,
+  .stories,
+  .duo {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .intro {
+    padding: 110px 0 42px;
+  }
+  .introGrid p,
+  .lead {
+    margin: 18px 0 24px;
+  }
+  .scene {
+    aspect-ratio: 1.35;
+    border-radius: 17px;
+  }
+  .profile > div + div {
+    margin-top: 16px;
+  }
+  .profile p {
+    font-size: 16px;
+  }
+  .spread {
+    flex-wrap: wrap;
+  }
+  .service,
+  .reading {
+    padding: 96px 0 62px;
+  }
+  .back {
+    margin-bottom: 28px;
+  }
+  .stories a {
+    gap: 12px;
+  }
+  .stories {
+    gap: 26px;
+  }
+  .closing {
+    padding: 64px 24px;
+  }
+}

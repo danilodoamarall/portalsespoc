@@ -37,7 +37,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </div>
               <div>
                 <strong>Institucional</strong>
-                <a href="https://pe.sesi.org.br/">Site oficial</a>
+                <Link href="/para-voce">Para você</Link>
+                <Link href="/sobre-nos">Sobre nós</Link>
+                <Link href="/noticias">Notícias</Link>
+                <Link href="/contato">Contato</Link>
+                <a href="https://fiepe.org.br/governanca">Governança</a>
+                <a href="https://transparencia.pe.sesi.org.br/canais/SESI/prestacao-de-contas-tcu/">
+                  Prestação de contas
+                </a>
                 <a href="https://transparencia.pe.sesi.org.br/">
                   Transparência
                 </a>

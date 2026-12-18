@@ -1,0 +1,191 @@
+[
+  {
+    "name": "Pneumologia",
+    "href": "/para-voce/saude/nossas-especialidades/FreeComponent205content725.shtml",
+    "parent": "/para-voce/saude/nossas-especialidades",
+    "kind": "Consulta sobre respiração e condições pulmonares.",
+    "phone": "5581986391921"
+  },
+  {
+    "name": "Psicologia",
+    "href": "/para-voce/saude/nossas-especialidades/psicologia",
+    "parent": "/para-voce/saude/nossas-especialidades",
+    "kind": "Acompanhamento de questões emocionais e de saúde mental.",
+    "phone": "5581986391921"
+  },
+  {
+    "name": "Otorrinolaringologia",
+    "href": "/para-voce/saude/nossas-especialidades/otorrinolaringologia",
+    "parent": "/para-voce/saude/nossas-especialidades",
+    "kind": "Avaliação de ouvidos, nariz e garganta.",
+    "phone": "5581986391921"
+  },
+  {
+    "name": "Oftalmologia",
+    "href": "/para-voce/saude/nossas-especialidades/oftalmologia",
+    "parent": "/para-voce/saude/nossas-especialidades",
+    "kind": "Consulta para avaliar a visão e a saúde dos olhos.",
+    "phone": "5581986391921"
+  },
+  {
+    "name": "Nutrição",
+    "href": "/para-voce/saude/nossas-especialidades/nutricao",
+    "parent": "/para-voce/saude/nossas-especialidades",
+    "kind": "Orientação sobre alimentação e hábitos alimentares.",
+    "phone": "5581986391921"
+  },
+  {
+    "name": "Ginecologia",
+    "href": "/para-voce/saude/nossas-especialidades/ginecologia",
+    "parent": "/para-voce/saude/nossas-especialidades",
+    "kind": "Consulta de saúde ginecológica.",
+    "phone": "5581986391921"
+  },
+  {
+    "name": "Clínica Geral",
+    "href": "/para-voce/saude/nossas-especialidades/clinica-geral",
+    "parent": "/para-voce/saude/nossas-especialidades",
+    "kind": "Atendimento clínico geral e orientação inicial.",
+    "phone": "5581986391921"
+  },
+  {
+    "name": "Cardiologia",
+    "href": "/para-voce/saude/nossas-especialidades/cardiologia",
+    "parent": "/para-voce/saude/nossas-especialidades",
+    "kind": "Avaliação da saúde do coração.",
+    "phone": "5581986391921"
+  },
+  {
+    "name": "Avaliação Física",
+    "href": "/para-voce/saude/atividades-fisicas-esportivas/FreeComponent37content201.shtml",
+    "parent": "/para-voce/saude/atividades-fisicas-esportivas",
+    "kind": "Converse com a equipe sobre seus objetivos antes de iniciar uma atividade.",
+    "phone": "558120114081"
+  },
+  {
+    "name": "Futsal",
+    "href": "/para-voce/saude/atividades-fisicas-esportivas/FreeComponent37content197.shtml",
+    "parent": "/para-voce/saude/atividades-fisicas-esportivas",
+    "kind": "Treinos em quadra para praticar passes, condução e finalização.",
+    "phone": "558120114081"
+  },
+  {
+    "name": "Hidroginástica",
+    "href": "/para-voce/saude/atividades-fisicas-esportivas/FreeComponent37content193.shtml",
+    "parent": "/para-voce/saude/atividades-fisicas-esportivas",
+    "kind": "Exercícios em grupo na piscina.",
+    "phone": "558120114081"
+  },
+  {
+    "name": "Musculação",
+    "href": "/para-voce/saude/atividades-fisicas-esportivas/FreeComponent37content192.shtml",
+    "parent": "/para-voce/saude/atividades-fisicas-esportivas",
+    "kind": "Treino de força com equipamentos e pesos.",
+    "phone": "558120114081"
+  },
+  {
+    "name": "Natação",
+    "href": "/para-voce/saude/atividades-fisicas-esportivas/FreeComponent37content191.shtml",
+    "parent": "/para-voce/saude/atividades-fisicas-esportivas",
+    "kind": "Aulas na piscina para desenvolver as técnicas de nado.",
+    "phone": "558120114081"
+  },
+  {
+    "name": "Treinamento Funcional",
+    "href": "/para-voce/saude/atividades-fisicas-esportivas/FreeComponent37content147.shtml",
+    "parent": "/para-voce/saude/atividades-fisicas-esportivas",
+    "kind": "Exercícios que combinam força, mobilidade e coordenação.",
+    "phone": "558120114081"
+  },
+  {
+    "name": "Vôlei",
+    "href": "/para-voce/saude/atividades-fisicas-esportivas/FreeComponent37content146.shtml",
+    "parent": "/para-voce/saude/atividades-fisicas-esportivas",
+    "kind": "Prática em equipe com saques, passes e ataques.",
+    "phone": "558120114081"
+  },
+  {
+    "name": "Clínica Geral",
+    "href": "/para-voce/saude/sesi-odonto/clinica-geral",
+    "parent": "/para-voce/saude/sesi-odonto",
+    "kind": "Atendimento odontológico e cuidados preventivos.",
+    "phone": "5581988770321"
+  },
+  {
+    "name": "Endodontia (Canal)",
+    "href": "/para-voce/saude/sesi-odonto/endodontia-canal",
+    "parent": "/para-voce/saude/sesi-odonto",
+    "kind": "Avaliação e tratamento da parte interna do dente.",
+    "phone": "5581988770321"
+  },
+  {
+    "name": "Estética",
+    "href": "/para-voce/saude/sesi-odonto/estetica",
+    "parent": "/para-voce/saude/sesi-odonto",
+    "kind": "Converse com a equipe sobre procedimentos estéticos.",
+    "phone": "5581988770321"
+  },
+  {
+    "name": "Ortodontia (aparelho)",
+    "href": "/para-voce/saude/sesi-odonto/ortodontia-aparelho",
+    "parent": "/para-voce/saude/sesi-odonto",
+    "kind": "Avaliação do alinhamento dos dentes e do uso de aparelhos.",
+    "phone": "5581988770321"
+  },
+  {
+    "name": "Prótese",
+    "href": "/para-voce/saude/sesi-odonto/protese",
+    "parent": "/para-voce/saude/sesi-odonto",
+    "kind": "Opções para a reposição de dentes.",
+    "phone": "5581988770321"
+  },
+  {
+    "name": "Prevenção Feminina",
+    "href": "/para-voce/saude/combos/FreeComponent257content726.shtml",
+    "parent": "/para-voce/saude/combos",
+    "kind": "Saúde da mulher e prevenção.",
+    "phone": "558120114081"
+  },
+  {
+    "name": "Check-up Masculino",
+    "href": "/para-voce/saude/combos/FreeComponent257content719.shtml",
+    "parent": "/para-voce/saude/combos",
+    "kind": "Avaliação preventiva da saúde do homem.",
+    "phone": "558120114081"
+  },
+  {
+    "name": "Ultrassons femininos",
+    "href": "/para-voce/saude/combos/FreeComponent257content718.shtml",
+    "parent": "/para-voce/saude/combos",
+    "kind": "Pacote de ultrassonografias para mulheres.",
+    "phone": "558120114081"
+  },
+  {
+    "name": "Check up do Coração",
+    "href": "/para-voce/saude/combos/FreeComponent257content476.shtml",
+    "parent": "/para-voce/saude/combos",
+    "kind": "Pacote voltado à saúde cardiovascular.",
+    "phone": "558120114081"
+  },
+  {
+    "name": "Prevenção Feminina + Exames",
+    "href": "/para-voce/saude/combos/FreeComponent257content477.shtml",
+    "parent": "/para-voce/saude/combos",
+    "kind": "Opção de prevenção feminina com exames.",
+    "phone": "558120114081"
+  },
+  {
+    "name": "Saúde Auditiva",
+    "href": "/para-voce/saude/combos/FreeComponent257content478.shtml",
+    "parent": "/para-voce/saude/combos",
+    "kind": "Serviços voltados à avaliação da audição.",
+    "phone": "558120114081"
+  },
+  {
+    "name": "Nutrição",
+    "href": "/para-voce/saude/combos/FreeComponent257content479.shtml",
+    "parent": "/para-voce/saude/combos",
+    "kind": "Atendimento relacionado à alimentação e nutrição.",
+    "phone": "558120114081"
+  }
+]

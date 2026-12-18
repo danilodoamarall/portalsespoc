@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/accordion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { areas, exams, proposal, student } from "./catalog";
+import { AudienceLinks, NewsStrip } from "./editorial";
 import { Finder, Header, Rows } from "./navigation";
 
 const help = [
@@ -26,7 +27,7 @@ const help = [
   },
   {
     title: "Como solicitar uma proposta para minha empresa?",
-    text: "Informe os dados de contato da empresa e o serviço de interesse no formulário oficial do SESI Pernambuco.",
+    text: "Escolha o serviço, informe a cidade e descreva sua necessidade. Revise a mensagem antes de abrir o WhatsApp.",
     href: proposal,
     action: "Preencher solicitação",
   },
@@ -35,7 +36,7 @@ export default function Home() {
   return (
     <>
       <Header home />
-      <main>
+      <main id="conteudo" tabIndex={-1}>
         <section className="hero">
           <Image
             alt=""
@@ -59,10 +60,11 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <a className="discover" href="#servicos">
+          <a className="discover" href="#publicos">
             Conheça os serviços <ArrowDown size={16} />
           </a>
         </section>
+        <AudienceLinks />
         <section className="wrap section" id="servicos">
           <h2>Serviços do SESI</h2>
           <Tabs defaultValue="educacao">
@@ -89,6 +91,7 @@ export default function Home() {
             ))}
           </Tabs>
         </section>
+        <NewsStrip />
         <section className="light">
           <div className="wrap columns section">
             <h2>Dúvidas frequentes</h2>

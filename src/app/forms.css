@@ -1,0 +1,117 @@
+.messageBox,
+.directory {
+  min-width: 0;
+}
+.messageBox label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 550;
+}
+.messageBox input,
+.messageBox select,
+.messageBox textarea,
+.filters select,
+.field {
+  width: 100%;
+  padding: 13px 15px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #b7bbca;
+  border-radius: 12px;
+}
+.messageBox input,
+.messageBox select {
+  margin-bottom: 22px;
+}
+.messageBox textarea {
+  @supports (resize: vertical) {
+    resize: vertical;
+  }
+}
+.messageBox small {
+  color: var(--dim);
+}
+.messageBox [role="alert"] {
+  margin: 8px 0 16px;
+  color: #a42432;
+}
+.messageBox [aria-invalid="true"] {
+  border-color: #a42432;
+}
+.messageBox h2 {
+  font-size: 28px;
+}
+.draft {
+  padding: 22px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  background: var(--soft);
+  border-radius: 16px;
+}
+.filters,
+.field,
+.count {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.filters select {
+  width: auto;
+  min-width: 180px;
+}
+.field {
+  min-width: 0;
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+}
+.field:focus-within {
+  outline: 3px solid #658afa;
+  outline-offset: 3px;
+}
+.field input:focus-visible {
+  outline: none;
+}
+.count {
+  justify-content: space-between;
+  min-height: 54px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+  border-bottom: 1px solid var(--line);
+}
+.count button {
+  min-height: 40px;
+  color: var(--action);
+}
+.directory .rows span {
+  max-width: 62ch;
+}
+.directory .rows svg {
+  flex-shrink: 0;
+}
+@media (max-width: 560px) {
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .messageBox .buttons {
+    gap: 14px;
+  }
+}
+
+.offer .messageBox p {
+  font-size: 16px;
+}
+.textLink + .textLink {
+  margin-top: 18px;
+}
+
+.messageBox [tabindex],
+.messageBox select,
+.messageBox textarea {
+  scroll-margin-block: 100px;
+}
