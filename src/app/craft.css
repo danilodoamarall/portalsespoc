@@ -154,9 +154,7 @@
   #servicos > [data-slot="tabs"] {
     width: calc(100% - 48px);
   }
-  .cover .headline {
-    padding-top: 114px;
-  }
+
   .coverActions {
     margin-top: 22px;
   }
@@ -203,5 +201,68 @@
   }
   .coverActions {
     margin-top: 15px;
+  }
+}
+
+@media (max-width: 760px) {
+  .columns p {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .rows a,
+  [data-slot="accordion-trigger"] {
+    padding-block: 18px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .offer .rows {
+    width: 100%;
+  }
+  .wrap.section,
+  .audience,
+  .journal {
+    padding-block: 64px;
+  }
+  .section h2,
+  .audience h2,
+  .journal h2 {
+    font-size: clamp(30px, 7vw, 36px);
+    line-height: 1.12;
+    @supports (text-wrap: balance) {
+      text-wrap: balance;
+    }
+  }
+  #servicos [data-slot="tabs-list"] {
+    gap: 2px;
+    width: 100%;
+    max-width: 390px;
+  }
+  #servicos [role="tab"] {
+    flex: 1 0 auto;
+    min-height: 44px;
+    padding: 8px 6px;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  .cover .sequence h1 {
+    max-width: none;
+  }
+  .cover .down {
+    bottom: 14px;
+  }
+}
+
+@media (max-height: 570px) and (max-width: 760px) and (min-width: 560px) {
+  .stage .filmBar {
+    flex-direction: row;
+    justify-content: space-evenly;
+  }
+}
+@media (max-height: 570px) and (max-width: 559px) {
+  .stage .headline {
+    padding-bottom: 150px;
+  }
+  .stage .filmBar {
+    gap: 6px;
   }
 }

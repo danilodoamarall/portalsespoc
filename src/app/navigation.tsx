@@ -77,6 +77,9 @@ export function Header({
         scene ? scene.getBoundingClientRect().top < -72 : window.scrollY > 40
       );
     };
+    const breakpoint = window.matchMedia("(max-width: 1080px)");
+    const resetPanel = () => setPanel("");
+    breakpoint.addEventListener("change", resetPanel);
     const outside = (event: Event) => {
       if (!bar.current?.contains(event.target as Node)) {
         setPanel("");
@@ -97,6 +100,7 @@ export function Header({
     document.addEventListener("focusin", outside);
     document.addEventListener("keydown", onEscape);
     return () => {
+      breakpoint.removeEventListener("change", resetPanel);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       document.removeEventListener("pointerdown", outside);
@@ -206,7 +210,7 @@ export function Header({
         </div>
       </nav>
       <div className="actions">
-        <Finder />
+        <Finder closeMenu={closeMenu} />
         <a className="pill secondary" href={student}>
           Portal do Aluno
         </a>
@@ -215,7 +219,7 @@ export function Header({
         </Link>
         <button
           aria-expanded={panel === "menu"}
-          aria-label="Menu"
+          aria-label={panel === "menu" ? "Fechar menu" : "Abrir menu"}
           className="mobile"
           onClick={showMenu}
           type="button"
@@ -240,7 +244,7 @@ export function Header({
     </header>
   );
 }
-function Finder() {
+function Finder({ closeMenu }: { closeMenu: () => void }) {
   const modal = useRef<HTMLDialogElement>(null);
   const [term, setTerm] = useState("");
   const results = matches(term);
@@ -251,9 +255,10 @@ function Finder() {
     modal.current?.close();
   }, []);
   const showSearch = useCallback(() => {
+    closeMenu();
     modal.current?.showModal();
     modal.current?.querySelector("input")?.focus();
-  }, []);
+  }, [closeMenu]);
   return (
     <>
       <button
@@ -282,7 +287,7 @@ function Finder() {
         <p role="status">
           {results.length
             ? `${results.length} resultado${results.length === 1 ? "" : "s"}`
-            : "Nenhum resultado. Tente outro serviço ou cidade."}
+            : "Nenhum resultado. Busque outro serviço ou cidade."}
         </p>
         <Rows items={results} onSelect={closeSearch} />
       </dialog>

@@ -29,14 +29,13 @@ h2 {
   color: white;
   background: var(--ink);
 }
-[data-slot="tabs-content"],
 dialog[open],
 .drawer {
-  animation: enter 0.3s ease-out;
+  animation: enter 350ms var(--out);
 }
 .columns {
   display: grid;
-  grid-template-columns: 0.86fr 1.14fr;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
   gap: 9%;
   align-items: start;
 }
@@ -54,10 +53,12 @@ dialog[open],
   font-weight: 550;
   color: var(--action);
 }
-.textLink:hover,
-:where(footer) a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) and (pointer: fine) {
+  .textLink:hover,
+  :where(footer) a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 .rows a,
 [data-slot="accordion-trigger"] {
@@ -70,7 +71,7 @@ dialog[open],
   font-size: 19px;
   font-weight: 520;
   text-align: left;
-  letter-spacing: -0.023em;
+  letter-spacing: -0.012em;
 }
 .rows a + a,
 [data-slot="accordion-item"] + [data-slot="accordion-item"] {
@@ -84,17 +85,21 @@ dialog[open],
   color: var(--dim);
   letter-spacing: 0;
 }
-.rows a:hover,
-[data-slot="accordion-trigger"]:hover {
-  color: var(--action);
+@media (hover: hover) and (pointer: fine) {
+  .rows a:hover,
+  [data-slot="accordion-trigger"]:hover {
+    color: var(--action);
+  }
 }
 .rows svg,
 [data-slot="accordion-trigger"] svg {
   flex-shrink: 0;
   transition: transform 0.2s;
 }
-:where(.rows) a:hover svg {
-  transform: translate(2px, -2px);
+@media (hover: hover) and (pointer: fine) {
+  :where(.rows) a:hover svg {
+    transform: translate(2px, -2px);
+  }
 }
 .light {
   background: var(--soft);

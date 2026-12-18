@@ -45,9 +45,11 @@
   color: var(--ink);
   letter-spacing: -0.02em;
 }
-.flyout a:hover {
-  color: var(--action);
-  background: var(--soft);
+@media (hover: hover) and (pointer: fine) {
+  .flyout a:hover {
+    color: var(--action);
+    background: var(--soft);
+  }
 }
 .desktop [aria-current] {
   color: #3844c7;

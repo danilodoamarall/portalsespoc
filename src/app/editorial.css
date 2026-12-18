@@ -19,7 +19,7 @@
 }
 .introGrid {
   display: grid;
-  grid-template-columns: 1fr 1.12fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   gap: 7%;
   align-items: center;
 }
@@ -28,7 +28,7 @@
 .reading h1 {
   font-size: clamp(40px, 4.4vw, 68px);
   line-height: 1.05;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
 }
 .introGrid p,
 .lead {
@@ -37,7 +37,7 @@
   font-size: clamp(18px, 1.5vw, 22px);
   line-height: 1.5;
   color: #474c62;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 .introGrid .pill,
 .service .pill,
@@ -54,7 +54,7 @@
 }
 .scene img {
   object-fit: cover;
-  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+  transition: transform 0.42s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 .audience,
 .journal {
@@ -66,7 +66,7 @@
 .duo,
 .stories {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
   margin-top: 44px;
 }
@@ -128,7 +128,7 @@
   border-top: 0;
 }
 .stories {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .stories a {
   display: flex;
@@ -258,5 +258,41 @@
   }
   .closing {
     padding: 64px 24px;
+  }
+}
+
+.scene:after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 9%);
+}
+@media (max-width: 760px) {
+  .reading h1,
+  .service h1,
+  .introGrid h1 {
+    font-size: clamp(30px, 8.9vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.032em;
+  }
+  .reading {
+    width: min(820px, 100% - 48px);
+  }
+  .columns h2,
+  .offer h2,
+  .sub h2 {
+    @supports (text-wrap: balance) {
+      text-wrap: balance;
+    }
+  }
+  .stories h3 {
+    letter-spacing: -0.02em;
+  }
+}
+@media (max-width: 365px) {
+  .reading {
+    width: calc(100% - 32px);
   }
 }

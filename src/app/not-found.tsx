@@ -7,7 +7,7 @@ export default function Missing() {
       <main className="wrap reading" id="conteudo" tabIndex={-1}>
         <h1>Página não encontrada</h1>
         <p className="lead">
-          O endereço pode ter mudado. Use a busca na página inicial para
+          O endereço pode ter mudado. Use a busca no topo da página para
           localizar o serviço.
         </p>
         <Link className="textLink" href="/">

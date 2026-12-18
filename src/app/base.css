@@ -4,7 +4,9 @@
 :root {
   --ink: #202333;
   --dim: #565b70;
-  --action: #4856d9;
+  --action: #4553d5;
+  --focus: #4057cf;
+  --control: #858aa0;
   --line: #dfe1eb;
   --soft: #f5f6fa;
   scroll-behavior: smooth;
@@ -39,14 +41,15 @@ a {
   transition:
     color 0.18s,
     background-color 0.18s,
-    transform 0.18s;
+    transform 150ms ease-out;
 }
 a {
   color: inherit;
   text-decoration: none;
+  text-underline-offset: 0.18em;
 }
 :focus-visible {
-  outline: 3px solid #658afa;
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 .glass :focus-visible {
@@ -77,14 +80,13 @@ header,
   color: white;
   background: var(--action);
 }
-.glass .primary,
-.stage .primary {
-  background: #505fe7;
-}
-.primary:hover,
-.glass .primary:hover,
-.cover .primary:hover {
-  background: #3542c0;
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover,
+  .glass .primary:hover,
+  .cover .primary:hover {
+    background: #3542c0;
+  }
 }
 .glass .secondary,
 .cover .secondary {
@@ -94,19 +96,50 @@ header,
     backdrop-filter: blur(18px);
   }
 }
-.secondary:hover {
-  background: #e4e6f1;
+@media (hover: hover) and (pointer: fine) {
+  .secondary:hover {
+    background: #e4e6f1;
+  }
 }
-.glass .secondary:hover,
-.cover .secondary:hover {
-  background: #ffffff3d;
+@media (hover: hover) and (pointer: fine) {
+  .glass .secondary:hover,
+  .cover .secondary:hover {
+    background: #ffffff3d;
+  }
 }
-button:active,
+button:enabled:active,
 .pill:active {
-  transform: scale(0.98);
+  transform: scale(0.96);
+  transition: transform 150ms ease-out;
 }
 
 .mobile,
 .drawer {
   display: none;
+}
+
+@media (max-width: 760px) {
+  :root {
+    scroll-padding-top: 64px;
+  }
+}
+:root:has(dialog[open], .drawer, .popover, .flyout) {
+  overflow-y: hidden;
+  @supports (overscroll-behavior: none) {
+    overscroll-behavior: none;
+  }
+}
+dialog,
+.drawer,
+.popover,
+.flyout {
+  @supports (overscroll-behavior: contain) {
+    overscroll-behavior: contain;
+  }
+}
+svg {
+  flex-shrink: 0;
+}
+#servicos:focus {
+  outline: none;
 }

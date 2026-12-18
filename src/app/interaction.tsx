@@ -14,6 +14,7 @@ export function Directory({
   filters: string[];
   label: string;
 }) {
+  const search = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState("");
   const change = useCallback(
@@ -27,6 +28,7 @@ export function Directory({
   const reset = useCallback(() => {
     setQuery("");
     setGroup("");
+    search.current?.focus();
   }, []);
   const items = entries.filter(
     (item) =>
@@ -42,6 +44,7 @@ export function Directory({
             aria-label={label}
             onChange={change}
             placeholder={label}
+            ref={search}
             type="search"
             value={query}
           />
@@ -59,7 +62,7 @@ export function Directory({
         <span role="status">
           {items.length > 0
             ? `${items.length} ${items.length === 1 ? "resultado" : "resultados"}`
-            : "Nenhum resultado. Tente outro termo."}
+            : "Nenhum resultado."}
         </span>
         {Boolean(query || group) && (
           <button onClick={reset} type="button">
@@ -84,6 +87,11 @@ export function RequestForm({
   const reviewHeading = useRef<HTMLHeadingElement>(null);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
+  const clearError = useCallback((e: ChangeEvent<HTMLTextAreaElement>) => {
+    if (e.target.value.trim().length >= 10) {
+      setError("");
+    }
+  }, []);
   const edit = useCallback(() => {
     setDraft("");
     requestAnimationFrame(() => topic.current?.focus());
@@ -146,6 +154,7 @@ export function RequestForm({
           id={`${uid}-message`}
           maxLength={650}
           name="message"
+          onChange={clearError}
           placeholder={
             company
               ? "Informe o número de pessoas e o período desejado."
@@ -156,7 +165,7 @@ export function RequestForm({
           rows={4}
         />
         <small id={`${uid}-guidance`}>
-          Não inclua CPF, dados médicos ou documentos.
+          Mínimo de 10 caracteres. Não inclua CPF, dados médicos ou documentos.
         </small>
         <div id={`${uid}-error`} role="alert">
           {error}

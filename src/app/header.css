@@ -48,14 +48,14 @@ header .pill {
   line-height: 1.4;
   border-radius: 40px;
 }
-.desktop a:hover,
-.desktop button:hover,
 .secondary {
   background: #8791b21c;
 }
-:where(.glass) .desktop a:hover,
-.glass .desktop button:hover {
-  background: #ffffff26;
+@media (hover: hover) and (pointer: fine) {
+  :where(.glass) .desktop a:hover,
+  .glass .desktop button:hover {
+    background: #ffffff26;
+  }
 }
 .actions,
 .coverActions {
@@ -78,10 +78,19 @@ dialog {
   top: calc(100% + 12px);
   left: 50%;
   width: 320px;
+  max-height: calc(100svh - 96px);
   padding: 10px 24px;
   margin-left: -160px;
+  overflow: auto;
 }
 header .popover .rows a {
   padding: 14px 0;
   font-size: 16px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .desktop a:hover,
+  .desktop button:hover {
+    background: #8791b21c;
+  }
 }

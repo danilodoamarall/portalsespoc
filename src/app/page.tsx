@@ -6,7 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { areas, exams, proposal, student } from "./catalog";
 import { AudienceLinks, NewsStrip, Picture } from "./editorial";
 import { Header, Rows } from "./navigation";
@@ -37,37 +37,30 @@ export default function Home() {
     <>
       <Header home />
       <main id="conteudo" tabIndex={-1}>
-        <Panorama />
-        <AudienceLinks />
-        <section className="wrap section" id="servicos">
-          <h2>Serviços do SESI</h2>
-          <Tabs defaultValue={areas[0].slug}>
-            <TabsList aria-label="Áreas de atendimento">
-              {areas.slice(0, 3).map((a) => (
-                <TabsTrigger key={a.slug} value={a.slug}>
-                  {a.name}
-                </TabsTrigger>
-              ))}
-            </TabsList>
+        <Panorama audience={<AudienceLinks />}>
+          <TabsList aria-label="Áreas de atendimento">
             {areas.slice(0, 3).map((a) => (
-              <TabsContent key={a.slug} value={a.slug}>
-                <div className="columns showcase">
-                  <div>
-                    <Picture
-                      theme={["escola", "saude", "industria"][areas.indexOf(a)]}
-                    />
-                    <h3>{a.name}</h3>
-                    <p>{a.intro}</p>
-                    <Link className="textLink" href={`/${a.slug}`}>
-                      Ver todos os serviços <ArrowRight size={17} />
-                    </Link>
-                  </div>
-                  <Rows items={a.items.slice(0, 4)} />
-                </div>
-              </TabsContent>
+              <TabsTrigger key={a.slug} value={a.slug}>
+                {a.name}
+              </TabsTrigger>
             ))}
-          </Tabs>
-        </section>
+          </TabsList>
+          {areas.slice(0, 3).map((a, i) => (
+            <TabsContent key={a.slug} value={a.slug}>
+              <div className="columns showcase">
+                <div>
+                  <Picture theme={["escola", "saude", "industria"][i]} />
+                  <h3>{a.name}</h3>
+                  <p>{a.intro}</p>
+                  <Link className="textLink" href={`/${a.slug}`}>
+                    Ver todos os serviços <ArrowRight size={17} />
+                  </Link>
+                </div>
+                <Rows items={a.items.slice(0, 4)} />
+              </div>
+            </TabsContent>
+          ))}
+        </Panorama>
         <NewsStrip />
         <section className="light">
           <div className="wrap columns section">

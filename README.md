@@ -13,7 +13,7 @@ As imagens de abertura, educação, saúde e indústria foram geradas por IA par
 
 ## Direção de movimento
 
-A abertura percorre Educação, Saúde e Indústria conforme a rolagem. Os botões permitem escolher uma área diretamente e “Ver serviços” pula a sequência. Com movimento reduzido, a abertura ocupa uma tela e só muda por seleção direta.
+A abertura mantém a área escolhida durante a rolagem. Os controles alternam entre Educação, Saúde e Indústria. “Ver serviços” abre o catálogo na aba correspondente. A preferência por movimento reduzido desativa as animações.
 
 O projeto usa cinco [skills do Emil Kowalski](https://github.com/emilkowalski/skills). A direção visual segue `emil-design-eng`. Para planejar e implementar as transições, use `choreograph` e `animate`. Para revisar o resultado, use `review-animations` e `animation-performance`. O arquivo `skills-lock.json` registra as versões instaladas.
 
@@ -21,6 +21,12 @@ Para instalar o mesmo conjunto no Codex, execute na raiz do projeto
 
 ```sh
 npx skills add emilkowalski/skills --skill emil-design-eng --skill choreograph --skill animate --skill animation-performance --skill review-animations --agent codex
+```
+
+A revisão visual usa as [skills de Jakub Krehel](https://github.com/jakubkrehel/skills). Para restaurar a seleção no projeto, execute
+
+```sh
+npx skills add "https://github.com/jakubkrehel/skills" --skill viewport-audit --skill better-interface --skill better-layout --skill better-typography --skill better-colors --skill better-ui --skill better-motion --skill better-accessibility --skill better-writing --agent codex
 ```
 
 ## Cobertura e limites

@@ -18,7 +18,7 @@
   font-size: 16px;
   color: var(--ink);
   background: white;
-  border: 1px solid #b7bbca;
+  border: 1px solid var(--control);
   border-radius: 12px;
 }
 .messageBox input,
@@ -26,13 +26,12 @@
   margin-bottom: 22px;
 }
 .messageBox textarea {
+  display: block;
   @supports (resize: vertical) {
     resize: vertical;
   }
 }
-.messageBox small {
-  color: var(--dim);
-}
+
 .messageBox [role="alert"] {
   margin: 8px 0 16px;
   color: #a42432;
@@ -62,6 +61,7 @@
   min-width: 180px;
 }
 .field {
+  flex: 1;
   min-width: 0;
 }
 .field input {
@@ -69,13 +69,15 @@
   min-width: 0;
 }
 .field:focus-within {
-  outline: 3px solid #658afa;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 .field input:focus-visible {
   outline: none;
 }
 .count {
+  flex-wrap: wrap;
+  gap: 4px 12px;
   justify-content: space-between;
   min-height: 54px;
   font-size: 14px;
@@ -84,7 +86,8 @@
   border-bottom: 1px solid var(--line);
 }
 .count button {
-  min-height: 40px;
+  flex-shrink: 0;
+  min-height: 44px;
   color: var(--action);
 }
 .directory .rows span {
@@ -114,4 +117,36 @@
 .messageBox select,
 .messageBox textarea {
   scroll-margin-block: 100px;
+}
+
+.messageBox small {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--dim);
+}
+.messageBox [role="alert"]:not(:empty) {
+  font-size: 15px;
+  font-weight: 520;
+}
+.messageBox [aria-invalid="true"]:focus-visible {
+  outline-color: #a42432;
+}
+.messageBox select {
+  text-overflow: ellipsis;
+}
+.messageBox [tabindex] {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.messageBox .draft {
+  font-variant-numeric: tabular-nums;
+}
+.field input::placeholder,
+.messageBox :is(input, textarea)::placeholder,
+.searchbar input::placeholder {
+  color: var(--dim);
+  opacity: 1;
 }

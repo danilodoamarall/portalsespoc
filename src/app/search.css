@@ -1,7 +1,8 @@
 dialog {
   width: min(540px, 92vw);
-  max-height: 75svh;
-  padding: 12px 26px 24px;
+  max-height: min(78svh, 760px);
+  padding: 12px clamp(16px, 5vw, 26px) 24px;
+  margin-block: clamp(24px, 11svh, 112px) auto;
 }
 dialog::backdrop {
   background: #0d12276b;
@@ -17,7 +18,8 @@ dialog p {
 .searchbar {
   position: sticky;
   top: -12px;
-  gap: 12px;
+  z-index: 1;
+  gap: clamp(6px, 2vw, 12px);
   padding: 14px 0;
   background: white;
   border-bottom: 1px solid var(--line);
@@ -34,4 +36,15 @@ dialog p {
 }
 .searchbar button {
   display: flex;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .searchbar button:hover {
+    background: var(--soft);
+  }
+}
+dialog .rows a {
+  scroll-margin-top: 76px;
 }
